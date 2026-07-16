@@ -1,0 +1,23 @@
+#menu "MLX90614 Driver Options"
+#	menuconfig PKG_USING_INFRARED_TEMP
+#		bool "Enable Infrared Thermometer(MLX90614)"
+#		default n
+#		select RT_USING_I2C    # 自动依赖I2C总线驱动
+#		select RT_USING_I2C_BITOPS #自动依赖软件I2C框架
+#		help
+#			Enable MLX90614 Infrared Temperature Sensor driver.
+#			This sensor uses I2C interface.
+#		if PKG_USING_INFRARED_TEMP
+#			#可选的配置选项
+#			config INFRA_RED_I2C_BUS
+#				string "I2C bus name"
+#				default "i2c1"
+#			config INFAR_RED_I2C_ADDR
+#				hex "I2C slave address(hex)"
+#				default 0x5A
+#				range 0x00 0x7F
+#				help
+#					The I2C slave address of the sensor. Typical value is 0x5A.
+#		endif
+#	endmenu
+#

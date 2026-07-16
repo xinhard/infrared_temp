@@ -1,0 +1,37 @@
+[
+ {
+  "name": "LVGL",
+  "path": "/packages/multimedia/LVGL/LVGL",
+  "ver": "v8.3.11"
+ },
+ {
+  "name": "GUI_GUIDER_DEMO",
+  "path": "/packages/multimedia/LVGL/gui_guider_demo",
+  "ver": "latest"
+ },
+ {
+  "name": "FLASHDB",
+  "path": "/packages/system/FlashDB",
+  "ver": "v2.1.0"
+ },
+ {
+  "name": "GD32_ARM_CMSIS_DRIVER",
+  "path": "/packages/peripherals/hal-sdk/gd32/gd32-arm-cmsis",
+  "ver": "latest"
+ },
+ {
+  "name": "GD32_ARM_SERIES_DRIVER",
+  "path": "/packages/peripherals/hal-sdk/gd32/gd32-arm-series",
+  "ver": "latest"
+ },
+ {
+  "name": "LCD_SPI_DRIVER",
+  "path": "/packages/peripherals/lcd_spi_driver",
+  "ver": "latest"
+ },
+ {
+  "name": "MULTIBUTTON",
+  "path": "/packages/misc/MultiButton",
+  "ver": "v1.2.1"
+ }
+]

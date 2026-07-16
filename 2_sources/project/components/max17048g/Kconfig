@@ -1,0 +1,23 @@
+#menu "MAX17048G Driver Options"
+#	menuconfig USING_MAX17048G
+#		bool "Enable Voltameter(MAX17048G)"
+#		default n
+#		select RT_USING_I2C         # 自动依赖I2C总线驱动
+#		select RT_USING_I2C_BITOPS  #自动依赖软件I2C框架
+#		help
+#			Enable MAX17048G Voltameter Sensor driver.
+#			This sensor uses I2C interface.
+#		if USING_MAX17048G
+#			#可选的配置选项
+#			config MAX17048G_I2C_BUS
+#				string "I2C bus name"
+#				default "i2c1"
+#			config MAX17048G_I2C_ADDR
+#				hex "I2C slave address(hex)"
+#				default 0x3C
+#				range 0x00 0x7F
+#				help
+#					The I2C slave address of the sensor. Typical value is 0x3C.
+#		endif
+#	endmenu
+#

@@ -1,0 +1,15 @@
+from building import *
+import os
+
+#print('max17048g SConscript is running')
+cwd = GetCurrentDir()
+#include_path = [cwd]
+src = []
+CPPPATH = [cwd]
+
+#if GetDepend(['USING_MAX17048G']):
+src += Glob('*.c')
+print(src)
+group = DefineGroup('my_components',src,depend = [''],CPPPATH = CPPPATH)
+
+Return('group')
