@@ -141,6 +141,8 @@
 #define RT_USING_FAL
 #define FAL_USING_DEBUG
 #define FAL_PART_HAS_TABLE_CFG
+#define FAL_USING_SFUD_PORT
+#define FAL_USING_NOR_FLASH_DEV_NAME "norflash0"
 #define FAL_DEV_NAME_MAX 24
 #define FAL_DEV_BLK_MAX 6
 
@@ -166,6 +168,10 @@
 #define RT_SOFT_I2C0_TIMING_TIMEOUT 10
 #define RT_USING_PWM
 #define RT_USING_SPI
+#define RT_USING_SFUD
+#define RT_SFUD_USING_SFDP
+#define RT_SFUD_USING_FLASH_INFO_TABLE
+#define RT_SFUD_SPI_MAX_HZ 40000000
 #define RT_USING_LCD
 #define RT_USING_PIN
 /* end of Device Drivers */
@@ -280,6 +286,15 @@
 
 /* tools packages */
 
+#define PKG_USING_EASYFLASH
+#define PKG_EASYFLASH_ENV
+#define PKG_EASYFLASH_ERASE_GRAN 4096
+#define PKG_EASYFLASH_WRITE_GRAN_1BIT
+#define PKG_EASYFLASH_WRITE_GRAN 1
+#define PKG_EASYFLASH_START_ADDR 0
+#define PKG_EASYFLASH_DEBUG
+#define PKG_USING_EASYFLASH_V410
+#define PKG_EASYFLASH_VER_NUM 0x40100
 /* end of tools packages */
 
 /* system packages */
@@ -299,16 +314,6 @@
 /* Micrium: Micrium software products porting for RT-Thread */
 
 /* end of Micrium: Micrium software products porting for RT-Thread */
-#define PKG_USING_FLASHDB
-#define FDB_USING_KVDB
-#define FDB_USING_TSDB
-#define FDB_USING_FAL_MODE
-#define FDB_WRITE_GRAN_8BITS
-#define FDB_WRITE_GRAN 8
-#define FDB_NOT_USING_FILE_MODE
-#define FDB_DEBUG_ENABLE
-#define PKG_USING_FLASHDB_V20100
-#define PKG_FLASHDB_VER_NUM 0x20100
 /* end of system packages */
 
 /* peripheral libraries and drivers */
@@ -394,11 +399,11 @@
 /* end of LCD Configuration */
 #define PKG_LCD_SPI_BUS_NAME "spi0"
 #define PKG_LCD_SPI_DEVICE_NAME "spi00"
-#define PKG_LCD_SPI_FREQ 60000000
+#define PKG_LCD_SPI_FREQ 40000000
 #define PKG_LCD_SPI_CS_PIN 36
 #define PKG_LCD_SPI_DC_PIN 37
 #define PKG_LCD_SPI_RES_PIN 4
-#define PKG_LCD_SPI_BLK_PIN 27
+#define PKG_LCD_SPI_BLK_PIN
 #define PKG_LCD_SPI_BLK_PIN_NUM 27
 #define PKG_USING_LCD_SPI_DRIVER_LATEST_VERSION
 /* end of peripheral libraries and drivers */

@@ -20,13 +20,12 @@
 #include "multi_button.h"
 #include "max17048g.h"
 #include "fal.h"
-#include <flashdb.h>
 #include "mlx90614.h"
 
 #include "drv_lcd.h"
 
 #include "drv_key.h"
-
+#include "sfud.h"
 
 static rt_thread_t key_task_handle = RT_NULL;
 //按键处理任务
@@ -38,80 +37,29 @@ void event_process_task(void *params);
 rt_mq_t event_proc_queue;
 
 static int fal_test(void);
-static void kvdb_basic_sample(fdb_kvdb_t kvdb);
-/* KVDB object */
-static struct fdb_kvdb kvdb = { 0 };
-#define FDB_LOG_TAG "[main]"
-
-static uint32_t boot_count = 0;
-static time_t boot_time[10] = {0, 1, 2, 3};
-/* default KV nodes */
-static struct fdb_default_kv_node default_kv_table[] = {
-        {"username", "armink", 0}, /* string KV */
-        {"password", "123456", 0}, /* string KV */
-        {"boot_count", &boot_count, sizeof(boot_count)}, /* int type KV */
-        {"boot_time", &boot_time, sizeof(boot_time)},    /* int array type KV */
-};
-/* KVDB Sample */
-struct fdb_default_kv default_kv;
-
-static void lock(fdb_db_t db)
-{
-    __disable_irq();
-}
-
-static void unlock(fdb_db_t db)
-{
-    __enable_irq();
-}
 
 
 int main(void)
 {
-	fdb_err_t result;
+//	fdb_err_t result;
 	drv_led_init();
 	drv_buzzer_init();
 	drv_power_init();
 	drv_key_init();
 	max17048g_init();
 	init_mlx90614();
+    //初始化SFUD
+    // if (sfud_init() == SFUD_SUCCESS)
+    // {
+    //     rt_kprintf("sfud_init OK\n");
+    // }
+    // else
+    // {
+    //     rt_kprintf("sfud_init ERROR\n");
+    // }
 	fal_init();
 //	fal_test();
 	lcd_bl_init();
-
-// #if LV_USE_ANIMATION
-// #error "LV_USE_ANIMATION is 1"  // 故意触发错误，确认值
-// #else
-// #error "LV_USE_ANIMATION is 0"
-// #endif
-
-#if 0
-	default_kv.kvs = default_kv_table;
-	default_kv.num = sizeof(default_kv_table) / sizeof(default_kv_table[0]);
-	/* set the lock and unlock function if you want */
-	fdb_kvdb_control(&kvdb, FDB_KVDB_CTRL_SET_LOCK, (void *)lock);
-	fdb_kvdb_control(&kvdb, FDB_KVDB_CTRL_SET_UNLOCK, (void *)unlock);
-	/* Key-Value database initialization
-	 *
-	 *       &kvdb: database object
-	 *       "env": database name
-	 * "fdb_kvdb1": The flash partition name base on FAL. Please make sure it's in FAL partition table.
-	 *              Please change to YOUR partition name.
-	 * &default_kv: The default KV nodes. It will auto add to KVDB when first initialize successfully.
-	 *        NULL: The user data if you need, now is empty.
-	 */
-	result = fdb_kvdb_init(&kvdb, "env", "flashdb", &default_kv, NULL);
-
-	if (result != FDB_NO_ERR) 
-	{
-		rt_kprintf("fdb_kvdb_init ERROR.\n");
-		return -1;
-	}	
-	kvdb_basic_sample(&kvdb);
-#endif
-
-	
-	
 	buzzer_power_on();
 	
 //	key_task_handle = rt_thread_create("key_task",key_process_task,RT_NULL,512,12,5);
@@ -273,45 +221,6 @@ static int fal_test(void)
 	
 	return res;
 }
-
-
-
-
-#ifdef FDB_USING_KVDB
-
-#define FDB_LOG_TAG "[sample][kvdb][basic]"
-
-static void kvdb_basic_sample(fdb_kvdb_t kvdb)
-{
-    struct fdb_blob blob;
-    int boot_count = 0;
-
-    FDB_INFO("==================== kvdb_basic_sample ====================\n");
-
-    { /* GET the KV value */
-        /* get the "boot_count" KV value */
-        fdb_kv_get_blob(kvdb, "boot_count", fdb_blob_make(&blob, &boot_count, sizeof(boot_count)));
-        /* the blob.saved.len is more than 0 when get the value successful */
-        if (blob.saved.len > 0) {
-            FDB_INFO("get the 'boot_count' value is %d\n", boot_count);
-        } else {
-            FDB_INFO("get the 'boot_count' failed\n");
-        }
-    }
-
-    { /* CHANGE the KV value */
-        /* increase the boot count */
-        boot_count ++;
-        /* change the "boot_count" KV's value */
-        fdb_kv_set_blob(kvdb, "boot_count", fdb_blob_make(&blob, &boot_count, sizeof(boot_count)));
-        FDB_INFO("set the 'boot_count' value to %d\n", boot_count);
-    }
-
-    FDB_INFO("===========================================================\n");
-}
-
-#endif /* FDB_USING_KVDB */
-
 
 
 #ifdef BSP_USING_HWTIMER

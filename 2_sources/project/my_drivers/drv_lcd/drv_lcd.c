@@ -45,12 +45,12 @@ static void bl_timer_callback(void *args)
 	if(pwm_cnt < set_pwm_percent)
 	{
 		
-		rt_pin_write(PKG_LCD_SPI_BLK_PIN, PIN_HIGH);    //ธ฿
+		rt_pin_write(PKG_LCD_SPI_BLK_PIN_NUM, PIN_HIGH);    //ธ฿
 	}
 	else
 	{
 
-		rt_pin_write(PKG_LCD_SPI_BLK_PIN, PIN_LOW);		//ตอ
+		rt_pin_write(PKG_LCD_SPI_BLK_PIN_NUM, PIN_LOW);		//ตอ
 	}
 	
 }

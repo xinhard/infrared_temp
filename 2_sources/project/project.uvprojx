@@ -312,7 +312,7 @@
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
-            <Optim>1</Optim>
+            <Optim>4</Optim>
             <oTime>0</oTime>
             <SplitLS>0</SplitLS>
             <OneElfS>0</OneElfS>
@@ -336,9 +336,9 @@
             <v6Rtti>0</v6Rtti>
             <VariousControls>
               <MiscControls></MiscControls>
-              <Define>RT_USING_LIBC, HXTAL_VALUE=8000000U, RT_USING_ARMLIBC, LV_LVGL_H_INCLUDE_SIMPLE=1, __RTTHREAD__, USE_STDPERIPH_DRIVER, __STDC_LIMIT_MACROS, __CLK_TCK=RT_TICK_PER_SECOND, GD32F405</Define>
+              <Define>__STDC_LIMIT_MACROS, RT_USING_LIBC, LV_LVGL_H_INCLUDE_SIMPLE=1, USE_STDPERIPH_DRIVER, RT_USING_ARMLIBC, HXTAL_VALUE=8000000U, __CLK_TCK=RT_TICK_PER_SECOND, GD32F405, __RTTHREAD__</Define>
               <Undefine></Undefine>
-              <IncludePath>packages\LVGL-v8.3.11\src\extra\others;packages\LVGL-v8.3.11\src\draw\sdl;rt-thread\components\drivers\include;packages\LVGL-v8.3.11\src\extra\widgets\calendar;packages\LVGL-v8.3.11\src\extra\libs\sjpg;packages\LVGL-v8.3.11\src\extra\themes\basic;packages\LVGL-v8.3.11\src\extra\widgets\led;packages\lcd_spi_driver-latest;packages\gd32-arm-cmsis-latest\GD32F4xx;packages\LVGL-v8.3.11\src\extra\widgets\msgbox;packages\LVGL-v8.3.11\src\draw\arm2d;packages\LVGL-v8.3.11\src\draw\swm341_dma2d;packages\LVGL-v8.3.11\src\draw\renesas;rt-thread\components\drivers\include;rt-thread\components\libc\posix\ipc;packages\LVGL-v8.3.11\src;.;packages\LVGL-v8.3.11\src\extra\themes\default;rt-thread\components\net\utest;rt-thread\include;packages\LVGL-v8.3.11\src\extra\others\fragment;packages\LVGL-v8.3.11\src\font;rt-thread\components\drivers\include;packages\gui_guider_demo-latest\custom;packages\LVGL-v8.3.11\src\extra\others\msg;rt-thread\components\drivers\include;packages\LVGL-v8.3.11\src\extra\libs\png;rt-thread\components\libc\compilers\common\extension;packages\LVGL-v8.3.11\src\extra\libs;packages\LVGL-v8.3.11\src\extra\others\monkey;rt-thread\components\drivers\include;packages\LVGL-v8.3.11\src\extra\libs\fsdrv;packages\LVGL-v8.3.11\src\extra\widgets;applications;rt-thread\components\drivers\include;packages\LVGL-v8.3.11\src\extra\widgets\menu;packages\gui_guider_demo-latest\generated\images;packages\LVGL-v8.3.11\src\extra\libs\rlottie;rt-thread\libcpu\arm\cortex-m4;packages\LVGL-v8.3.11\src\extra\widgets\keyboard;board;my_drivers\drv_key;packages\LVGL-v8.3.11\src\extra\libs\freetype;components\mlx90614;rt-thread\components\drivers\spi;rt-thread\components\libc\compilers\common\extension\fcntl\octal;packages\LVGL-v8.3.11\src\hal;packages\LVGL-v8.3.11\src\extra\themes\mono;packages\LVGL-v8.3.11\src\extra\widgets\animimg;packages\LVGL-v8.3.11\src\extra\widgets\tileview;rt-thread\components\drivers\phy;my_drivers\drv_power;packages\LVGL-v8.3.11\src\draw\nxp\vglite;packages\LVGL-v8.3.11\src\extra\libs\tiny_ttf;packages\LVGL-v8.3.11\src\draw\sw;components\max17048g;packages\LVGL-v8.3.11\src\extra\libs\ffmpeg;packages\FlashDB-v2.1.0\inc;rt-thread\components\libc\posix\io\epoll;packages\LVGL-v8.3.11\src\draw;packages\gui_guider_demo-latest;packages\gui_guider_demo-latest\generated;packages\gui_guider_demo-latest\generated\guider_fonts;packages\LVGL-v8.3.11\src\extra\widgets\spinner;libraries\gd32_drivers\config;packages\LVGL-v8.3.11\src\extra\widgets\chart;packages\LVGL-v8.3.11\src\extra\others\gridnav;my_drivers\drv_lcd;packages\LVGL-v8.3.11\src\draw\nxp\pxp;packages\LVGL-v8.3.11\src\extra\libs\bmp;packages\LVGL-v8.3.11\src\extra\widgets\meter;packages\gui_guider_demo-latest\generated\guider_customer_fonts;my_drivers\drv_led;rt-thread\components\finsh;packages\LVGL-v8.3.11\src\extra\layouts\flex;packages\LVGL-v8.3.11\src\extra\libs\gif;packages\LVGL-v8.3.11\src\misc;packages\LVGL-v8.3.11\src\extra\layouts;packages\LVGL-v8.3.11\src\extra\widgets\tabview;packages\LVGL-v8.3.11\src\extra\widgets\list;packages\LVGL-v8.3.11\src\extra\widgets\span;packages\LVGL-v8.3.11\src\extra\widgets\win;packages\gd32-arm-cmsis-latest\GD32F4xx\GD\GD32F4xx\Include;rt-thread\components\fal\inc;packages\LVGL-v8.3.11\src\extra\themes;packages\LVGL-v8.3.11\src\extra\others\ime;packages\MultiButton-v1.2.1;packages\LVGL-v8.3.11\src\extra\others\snapshot;rt-thread\components\drivers\smp_call;packages\LVGL-v8.3.11\src\draw\stm32_dma2d;rt-thread\components\drivers\include;rt-thread\components\libc\compilers\common\include;packages\LVGL-v8.3.11\src\core;packages\LVGL-v8.3.11\env_support\rt-thread;rt-thread\components\libc\posix\io\eventfd;packages\LVGL-v8.3.11\src\extra\libs\qrcode;packages\LVGL-v8.3.11\src\extra;rt-thread\components\libc\posix\io\poll;packages\LVGL-v8.3.11\src\extra\widgets\spinbox;rt-thread\components\drivers\include;libraries\gd32_drivers;rt-thread\components\drivers\include;packages\LVGL-v8.3.11\src\extra\others\imgfont;packages\LVGL-v8.3.11\src\widgets;my_drivers\drv_buzzer;packages\gd32-arm-series-latest\GD32F4xx\GD32F4xx_standard_peripheral\Include;packages\LVGL-v8.3.11\src\extra\widgets\colorwheel;rt-thread\libcpu\arm\common;packages\LVGL-v8.3.11\src\extra\layouts\grid;packages\LVGL-v8.3.11\src\extra\widgets\imgbtn</IncludePath>
+              <IncludePath>packages\gui_guider_demo-latest\custom;packages\LVGL-v8.3.11\src\extra\widgets\animimg;packages\LVGL-v8.3.11\src\extra\others\msg;libraries\gd32_drivers;packages\LVGL-v8.3.11\src\draw;packages\LVGL-v8.3.11\src\extra\widgets\win;packages\LVGL-v8.3.11\src\extra\widgets\chart;packages\LVGL-v8.3.11\src\extra\others\fragment;packages\lcd_spi_driver-latest;rt-thread\components\libc\posix\io\poll;packages\LVGL-v8.3.11\src\extra\others\imgfont;packages\LVGL-v8.3.11\src\extra\layouts;packages\LVGL-v8.3.11\src\extra\others\monkey;packages\LVGL-v8.3.11\src\draw\renesas;rt-thread\components\libc\posix\ipc;packages\LVGL-v8.3.11\src\extra\others\gridnav;libraries\gd32_drivers\config;rt-thread\components\drivers\include;packages\LVGL-v8.3.11\src\extra\layouts\grid;components\max17048g;applications;packages\LVGL-v8.3.11\src\extra\widgets\msgbox;rt-thread\components\libc\posix\io\eventfd;packages\LVGL-v8.3.11\src\extra\widgets\spinner;packages\LVGL-v8.3.11\src\extra\others\snapshot;rt-thread\components\drivers\include;rt-thread\components\drivers\spi;packages\LVGL-v8.3.11\src\misc;packages\LVGL-v8.3.11\src;rt-thread\components\drivers\include;rt-thread\libcpu\arm\cortex-m4;packages\LVGL-v8.3.11\src\extra;packages\LVGL-v8.3.11\src\extra\widgets\tabview;my_drivers\drv_buzzer;packages\LVGL-v8.3.11\src\extra\widgets\span;packages\LVGL-v8.3.11\src\draw\stm32_dma2d;rt-thread\components\libc\compilers\common\extension;packages\LVGL-v8.3.11\src\hal;packages\LVGL-v8.3.11\src\extra\themes\basic;rt-thread\components\drivers\include;packages\LVGL-v8.3.11\src\draw\sw;.;packages\LVGL-v8.3.11\src\extra\libs;packages\LVGL-v8.3.11\src\extra\libs\ffmpeg;packages\LVGL-v8.3.11\src\extra\others;my_drivers\drv_lcd;rt-thread\components\fal\inc;rt-thread\components\finsh;packages\LVGL-v8.3.11\src\extra\widgets\imgbtn;packages\LVGL-v8.3.11\src\extra\widgets\keyboard;packages\LVGL-v8.3.11\src\extra\libs\png;packages\LVGL-v8.3.11\src\extra\widgets\menu;rt-thread\components\drivers\include;packages\LVGL-v8.3.11\src\extra\widgets;rt-thread\components\drivers\include;rt-thread\components\drivers\include;packages\LVGL-v8.3.11\src\extra\libs\gif;packages\LVGL-v8.3.11\src\extra\widgets\list;packages\LVGL-v8.3.11\src\draw\swm341_dma2d;packages\gd32-arm-cmsis-latest\GD32F4xx;packages\LVGL-v8.3.11\src\draw\arm2d;rt-thread\components\drivers\spi\sfud\inc;packages\LVGL-v8.3.11\src\draw\nxp\pxp;packages\LVGL-v8.3.11\src\extra\widgets\calendar;rt-thread\components\net\utest;my_drivers\drv_nor_flash;packages\LVGL-v8.3.11\src\font;packages\LVGL-v8.3.11\src\core;rt-thread\components\libc\compilers\common\include;rt-thread\components\drivers\include;packages\EasyFlash-v4.1.0\inc;packages\LVGL-v8.3.11\src\extra\themes;my_drivers\drv_power;rt-thread\components\drivers\include;packages\gui_guider_demo-latest\generated\images;board;rt-thread\libcpu\arm\common;packages\LVGL-v8.3.11\src\extra\libs\bmp;rt-thread\components\libc\posix\io\epoll;packages\gd32-arm-series-latest\GD32F4xx\GD32F4xx_standard_peripheral\Include;packages\LVGL-v8.3.11\src\extra\libs\rlottie;packages\gui_guider_demo-latest;packages\LVGL-v8.3.11\src\extra\libs\qrcode;packages\LVGL-v8.3.11\src\extra\themes\default;packages\LVGL-v8.3.11\src\extra\libs\fsdrv;packages\LVGL-v8.3.11\src\extra\libs\tiny_ttf;packages\LVGL-v8.3.11\env_support\rt-thread;packages\LVGL-v8.3.11\src\extra\widgets\led;my_drivers\drv_key;packages\LVGL-v8.3.11\src\extra\widgets\tileview;packages\gui_guider_demo-latest\generated\guider_fonts;packages\LVGL-v8.3.11\src\extra\layouts\flex;rt-thread\components\drivers\phy;components\mlx90614;packages\LVGL-v8.3.11\src\extra\libs\freetype;rt-thread\components\drivers\smp_call;packages\LVGL-v8.3.11\src\extra\libs\sjpg;packages\LVGL-v8.3.11\src\extra\themes\mono;packages\LVGL-v8.3.11\src\extra\widgets\spinbox;packages\gui_guider_demo-latest\generated\guider_customer_fonts;my_drivers\drv_led;packages\LVGL-v8.3.11\src\draw\nxp\vglite;rt-thread\include;packages\LVGL-v8.3.11\src\draw\sdl;packages\LVGL-v8.3.11\src\extra\widgets\meter;packages\LVGL-v8.3.11\src\extra\widgets\colorwheel;packages\gui_guider_demo-latest\generated;packages\LVGL-v8.3.11\src\widgets;packages\LVGL-v8.3.11\src\extra\others\ime;packages\MultiButton-v1.2.1;packages\gd32-arm-cmsis-latest\GD32F4xx\GD\GD32F4xx\Include;rt-thread\components\libc\compilers\common\extension\fcntl\octal</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -479,7 +479,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -535,7 +535,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -591,7 +591,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -647,7 +647,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -703,7 +703,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -759,7 +759,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -815,7 +815,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -871,7 +871,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -927,7 +927,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -983,7 +983,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -1039,7 +1039,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -1095,7 +1095,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -1151,7 +1151,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -1207,7 +1207,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -1263,7 +1263,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -1319,7 +1319,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -1375,7 +1375,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -1431,7 +1431,7 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -1487,7 +1487,175 @@
                     <v6WtE>2</v6WtE>
                     <v6Rtti>2</v6Rtti>
                     <VariousControls>
-                      <MiscControls> </MiscControls>
+                      <MiscControls>  --c99</MiscControls>
+                      <Define>__RT_IPC_SOURCE__</Define>
+                      <Undefine> </Undefine>
+                      <IncludePath></IncludePath>
+                    </VariousControls>
+                  </Cads>
+                </FileArmAds>
+              </FileOption>
+            </File>
+            <File>
+              <FileName>dev_spi_flash_sfud.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>rt-thread\components\drivers\spi\dev_spi_flash_sfud.c</FilePath>
+              <FileOption>
+                <CommonProperty>
+                  <UseCPPCompiler>2</UseCPPCompiler>
+                  <RVCTCodeConst>0</RVCTCodeConst>
+                  <RVCTZI>0</RVCTZI>
+                  <RVCTOtherData>0</RVCTOtherData>
+                  <ModuleSelection>0</ModuleSelection>
+                  <IncludeInBuild>1</IncludeInBuild>
+                  <AlwaysBuild>0</AlwaysBuild>
+                  <GenerateAssemblyFile>0</GenerateAssemblyFile>
+                  <AssembleAssemblyFile>0</AssembleAssemblyFile>
+                  <PublicsOnly>0</PublicsOnly>
+                  <StopOnExitCode>3</StopOnExitCode>
+                  <CustomArgument></CustomArgument>
+                  <IncludeLibraryModules></IncludeLibraryModules>
+                  <ComprImg>1</ComprImg>
+                </CommonProperty>
+                <FileArmAds>
+                  <Cads>
+                    <interw>2</interw>
+                    <Optim>0</Optim>
+                    <oTime>2</oTime>
+                    <SplitLS>2</SplitLS>
+                    <OneElfS>2</OneElfS>
+                    <Strict>2</Strict>
+                    <EnumInt>2</EnumInt>
+                    <PlainCh>2</PlainCh>
+                    <Ropi>2</Ropi>
+                    <Rwpi>2</Rwpi>
+                    <wLevel>0</wLevel>
+                    <uThumb>2</uThumb>
+                    <uSurpInc>2</uSurpInc>
+                    <uC99>2</uC99>
+                    <uGnu>2</uGnu>
+                    <useXO>2</useXO>
+                    <v6Lang>0</v6Lang>
+                    <v6LangP>0</v6LangP>
+                    <vShortEn>2</vShortEn>
+                    <vShortWch>2</vShortWch>
+                    <v6Lto>2</v6Lto>
+                    <v6WtE>2</v6WtE>
+                    <v6Rtti>2</v6Rtti>
+                    <VariousControls>
+                      <MiscControls>  --c99</MiscControls>
+                      <Define>__RT_IPC_SOURCE__</Define>
+                      <Undefine> </Undefine>
+                      <IncludePath></IncludePath>
+                    </VariousControls>
+                  </Cads>
+                </FileArmAds>
+              </FileOption>
+            </File>
+            <File>
+              <FileName>sfud.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>rt-thread\components\drivers\spi\sfud\src\sfud.c</FilePath>
+              <FileOption>
+                <CommonProperty>
+                  <UseCPPCompiler>2</UseCPPCompiler>
+                  <RVCTCodeConst>0</RVCTCodeConst>
+                  <RVCTZI>0</RVCTZI>
+                  <RVCTOtherData>0</RVCTOtherData>
+                  <ModuleSelection>0</ModuleSelection>
+                  <IncludeInBuild>1</IncludeInBuild>
+                  <AlwaysBuild>0</AlwaysBuild>
+                  <GenerateAssemblyFile>0</GenerateAssemblyFile>
+                  <AssembleAssemblyFile>0</AssembleAssemblyFile>
+                  <PublicsOnly>0</PublicsOnly>
+                  <StopOnExitCode>3</StopOnExitCode>
+                  <CustomArgument></CustomArgument>
+                  <IncludeLibraryModules></IncludeLibraryModules>
+                  <ComprImg>1</ComprImg>
+                </CommonProperty>
+                <FileArmAds>
+                  <Cads>
+                    <interw>2</interw>
+                    <Optim>0</Optim>
+                    <oTime>2</oTime>
+                    <SplitLS>2</SplitLS>
+                    <OneElfS>2</OneElfS>
+                    <Strict>2</Strict>
+                    <EnumInt>2</EnumInt>
+                    <PlainCh>2</PlainCh>
+                    <Ropi>2</Ropi>
+                    <Rwpi>2</Rwpi>
+                    <wLevel>0</wLevel>
+                    <uThumb>2</uThumb>
+                    <uSurpInc>2</uSurpInc>
+                    <uC99>2</uC99>
+                    <uGnu>2</uGnu>
+                    <useXO>2</useXO>
+                    <v6Lang>0</v6Lang>
+                    <v6LangP>0</v6LangP>
+                    <vShortEn>2</vShortEn>
+                    <vShortWch>2</vShortWch>
+                    <v6Lto>2</v6Lto>
+                    <v6WtE>2</v6WtE>
+                    <v6Rtti>2</v6Rtti>
+                    <VariousControls>
+                      <MiscControls>  --c99</MiscControls>
+                      <Define>__RT_IPC_SOURCE__</Define>
+                      <Undefine> </Undefine>
+                      <IncludePath></IncludePath>
+                    </VariousControls>
+                  </Cads>
+                </FileArmAds>
+              </FileOption>
+            </File>
+            <File>
+              <FileName>sfud_sfdp.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>rt-thread\components\drivers\spi\sfud\src\sfud_sfdp.c</FilePath>
+              <FileOption>
+                <CommonProperty>
+                  <UseCPPCompiler>2</UseCPPCompiler>
+                  <RVCTCodeConst>0</RVCTCodeConst>
+                  <RVCTZI>0</RVCTZI>
+                  <RVCTOtherData>0</RVCTOtherData>
+                  <ModuleSelection>0</ModuleSelection>
+                  <IncludeInBuild>1</IncludeInBuild>
+                  <AlwaysBuild>0</AlwaysBuild>
+                  <GenerateAssemblyFile>0</GenerateAssemblyFile>
+                  <AssembleAssemblyFile>0</AssembleAssemblyFile>
+                  <PublicsOnly>0</PublicsOnly>
+                  <StopOnExitCode>3</StopOnExitCode>
+                  <CustomArgument></CustomArgument>
+                  <IncludeLibraryModules></IncludeLibraryModules>
+                  <ComprImg>1</ComprImg>
+                </CommonProperty>
+                <FileArmAds>
+                  <Cads>
+                    <interw>2</interw>
+                    <Optim>0</Optim>
+                    <oTime>2</oTime>
+                    <SplitLS>2</SplitLS>
+                    <OneElfS>2</OneElfS>
+                    <Strict>2</Strict>
+                    <EnumInt>2</EnumInt>
+                    <PlainCh>2</PlainCh>
+                    <Ropi>2</Ropi>
+                    <Rwpi>2</Rwpi>
+                    <wLevel>0</wLevel>
+                    <uThumb>2</uThumb>
+                    <uSurpInc>2</uSurpInc>
+                    <uC99>2</uC99>
+                    <uGnu>2</uGnu>
+                    <useXO>2</useXO>
+                    <v6Lang>0</v6Lang>
+                    <v6LangP>0</v6LangP>
+                    <vShortEn>2</vShortEn>
+                    <vShortWch>2</vShortWch>
+                    <v6Lto>2</v6Lto>
+                    <v6WtE>2</v6WtE>
+                    <v6Rtti>2</v6Rtti>
+                    <VariousControls>
+                      <MiscControls>  --c99</MiscControls>
                       <Define>__RT_IPC_SOURCE__</Define>
                       <Undefine> </Undefine>
                       <IncludePath></IncludePath>
@@ -1522,9 +1690,59 @@
               <FilePath>libraries\gd32_drivers\drv_spi.c</FilePath>
             </File>
             <File>
+              <FileName>drv_spi_flash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>libraries\gd32_drivers\drv_spi_flash.c</FilePath>
+            </File>
+            <File>
               <FileName>drv_usart.c</FileName>
               <FileType>1</FileType>
               <FilePath>libraries\gd32_drivers\drv_usart.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>EasyFlash</GroupName>
+          <Files>
+            <File>
+              <FileName>easyflash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\EasyFlash-v4.1.0\src\easyflash.c</FilePath>
+            </File>
+            <File>
+              <FileName>ef_cmd.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\EasyFlash-v4.1.0\src\ef_cmd.c</FilePath>
+            </File>
+            <File>
+              <FileName>ef_env.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\EasyFlash-v4.1.0\src\ef_env.c</FilePath>
+            </File>
+            <File>
+              <FileName>ef_env_legacy.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\EasyFlash-v4.1.0\src\ef_env_legacy.c</FilePath>
+            </File>
+            <File>
+              <FileName>ef_env_legacy_wl.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\EasyFlash-v4.1.0\src\ef_env_legacy_wl.c</FilePath>
+            </File>
+            <File>
+              <FileName>ef_iap.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\EasyFlash-v4.1.0\src\ef_iap.c</FilePath>
+            </File>
+            <File>
+              <FileName>ef_log.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\EasyFlash-v4.1.0\src\ef_log.c</FilePath>
+            </File>
+            <File>
+              <FileName>ef_utils.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\EasyFlash-v4.1.0\src\ef_utils.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -1556,6 +1774,11 @@
               <FileType>1</FileType>
               <FilePath>rt-thread\components\fal\src\fal_rtt.c</FilePath>
             </File>
+            <File>
+              <FileName>fal_flash_sfud_port.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>rt-thread\components\fal\samples\porting\fal_flash_sfud_port.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -1580,41 +1803,6 @@
               <FileName>cmd.c</FileName>
               <FileType>1</FileType>
               <FilePath>rt-thread\components\finsh\cmd.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>FlashDB</GroupName>
-          <Files>
-            <File>
-              <FileName>fdb.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>packages\FlashDB-v2.1.0\src\fdb.c</FilePath>
-            </File>
-            <File>
-              <FileName>fdb_cmd.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>packages\FlashDB-v2.1.0\src\fdb_cmd.c</FilePath>
-            </File>
-            <File>
-              <FileName>fdb_file.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>packages\FlashDB-v2.1.0\src\fdb_file.c</FilePath>
-            </File>
-            <File>
-              <FileName>fdb_kvdb.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>packages\FlashDB-v2.1.0\src\fdb_kvdb.c</FilePath>
-            </File>
-            <File>
-              <FileName>fdb_tsdb.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>packages\FlashDB-v2.1.0\src\fdb_tsdb.c</FilePath>
-            </File>
-            <File>
-              <FileName>fdb_utils.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>packages\FlashDB-v2.1.0\src\fdb_utils.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -1684,7 +1872,22 @@
             <File>
               <FileName>lv_font_montserratMedium_12.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\packages\gui_guider_demo-latest\generated\guider_fonts\lv_font_montserratMedium_12.c</FilePath>
+              <FilePath>packages\gui_guider_demo-latest\generated\guider_fonts\lv_font_montserratMedium_12.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_font_montserratMedium_16.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\gui_guider_demo-latest\generated\guider_fonts\lv_font_montserratMedium_16.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_font_montserratMedium_20.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\gui_guider_demo-latest\generated\guider_fonts\lv_font_montserratMedium_20.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_font_montserratMedium_43.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\gui_guider_demo-latest\generated\guider_fonts\lv_font_montserratMedium_43.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -13492,6 +13695,16 @@
               <FileName>drv_led.c</FileName>
               <FileType>1</FileType>
               <FilePath>my_drivers\drv_led\drv_led.c</FilePath>
+            </File>
+            <File>
+              <FileName>drv_nor_flash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>my_drivers\drv_nor_flash\drv_nor_flash.c</FilePath>
+            </File>
+            <File>
+              <FileName>ef_fal_port.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>my_drivers\drv_nor_flash\ef_fal_port.c</FilePath>
             </File>
             <File>
               <FileName>drv_power.c</FileName>

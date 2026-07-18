@@ -10,9 +10,9 @@
   "ver": "latest"
  },
  {
-  "name": "FLASHDB",
-  "path": "/packages/system/FlashDB",
-  "ver": "v2.1.0"
+  "name": "EASYFLASH",
+  "path": "/packages/tools/EasyFlash",
+  "ver": "v4.1.0"
  },
  {
   "name": "GD32_ARM_CMSIS_DRIVER",

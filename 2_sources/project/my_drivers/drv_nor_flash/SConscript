@@ -1,0 +1,16 @@
+from building import *
+import os
+
+
+cwd = GetCurrentDir()
+#include_path = [cwd]
+src = []
+CPPPATH = [cwd]
+
+#if GetDepend(['USING_MAX17048G']):
+src += Glob('*.c')
+print(src)
+#depend为空表示不依赖rt_config中任何宏
+group = DefineGroup('my_drivers',src,depend = [''],CPPPATH = CPPPATH)
+
+Return('group')

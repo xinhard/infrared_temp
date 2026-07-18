@@ -28,6 +28,10 @@
 #include <dfs_fs.h>
 #endif
 
+
+#define BSP_USING_SPI0_FLASH
+
+#define BSP_USING_SPI_FLASH
 struct spi_flash_config
 {
     const char *bus_name;
@@ -41,9 +45,9 @@ static const struct spi_flash_config flash_configs[] =
 #if defined(BSP_USING_SPI0) && defined(BSP_USING_SPI0_FLASH)
     {
         .bus_name    = "spi0",
-        .device_name = "spi00",
-        .flash_name  = "gd25q_spi0",
-        .cs_pin      = GET_PIN(A, 4),
+        .device_name = "spi01",
+        .flash_name  = FAL_USING_NOR_FLASH_DEV_NAME,
+        .cs_pin      = GET_PIN(A, 3),
     },
 #endif
 

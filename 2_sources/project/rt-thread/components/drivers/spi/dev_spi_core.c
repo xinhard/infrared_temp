@@ -223,26 +223,34 @@ rt_err_t rt_spi_bus_configure(struct rt_spi_device *device)
                 result = device->bus->ops->configure(device, &device->config);
                 if (result != RT_EOK)
                 {
+                    rt_kprintf("device->bus->ops->configure(device, &device->config) ERROR,res = %d\n",result);
                     /* configure SPI bus failed */
                     LOG_E("SPI device %s configuration failed", device->parent.parent.name);
                 }
+                rt_kprintf("device->bus->ops->configure(device, &device->config),res = %d\n",result);
             }
             else
             {
+                
                 /* RT_EBUSY is not an error condition and
                  * the configuration will take effect once the device has the bus
                  */
                 result = -RT_EBUSY;
+                rt_kprintf("device->bus->owner != device,res = %d\n",result);
             }
             /* release lock */
             spi_unlock(device->bus);
+        }
+        else  //TODO: 测试使用，后面要删除
+        {
+            rt_kprintf("spi_lock(device->bus) ERROR,res = %d\n",result);
         }
     }
     else
     {
         result = RT_EOK;
     }
-
+    rt_kprintf("rt_spi_bus_configure, res = %d.\n",result);
     return result;
 }
 
@@ -270,6 +278,7 @@ rt_err_t rt_spi_configure(struct rt_spi_device        *device,
         }
         else
         {
+            rt_kprintf("spi_lock(device->bus) ERROR,res = %d\n",result);
             return result;
         }
     }
@@ -286,7 +295,7 @@ rt_err_t rt_spi_configure(struct rt_spi_device        *device,
     device->config.data_width = cfg->data_width;
     device->config.mode       = cfg->mode & RT_SPI_MODE_MASK;
     device->config.max_hz     = cfg->max_hz;
-
+    rt_kprintf("rt_spi_configure done.\n");
     return rt_spi_bus_configure(device);
 }
 
