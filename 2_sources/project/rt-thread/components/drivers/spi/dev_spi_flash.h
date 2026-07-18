@@ -39,5 +39,6 @@ struct spi_flash_mtd
     void *                              user_data;
 };
 #endif
+int bsp_spi_flash_init(void);
 
 #endif

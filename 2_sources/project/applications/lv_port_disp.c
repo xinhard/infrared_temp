@@ -189,11 +189,11 @@ static void disp_flush(lv_disp_drv_t * disp_drv, const lv_area_t * area, lv_colo
     if(disp_flush_enabled) {
         /*The most simple case (but also the slowest) to put all pixels to the screen one-by-one*/
 		
-		//½«LVGL¼ÆËãºÃµÄÏñËØÊý¾Ýcolor_p·¢ËÍ¸øÆÁÄ»£¬×¢Òâ£ºLVGLÄ¬ÈÏÊä³öRGB565¸ñÊ½
+		//ï¿½ï¿½LVGLï¿½ï¿½ï¿½ï¿½Ãµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½color_pï¿½ï¿½ï¿½Í¸ï¿½ï¿½ï¿½Ä»ï¿½ï¿½×¢ï¿½â£ºLVGLÄ¬ï¿½ï¿½ï¿½ï¿½ï¿½RGB565ï¿½ï¿½Ê½
 		lcd_fill(area->x1, area->y1, area->x2, area->y2,(uint16_t *)color_p);	
-		
+        
     }
-	//Í¨ÖªLVGLË¢ÐÂÍê³É£¬±ØÐëµ÷ÓÃ
+	//Í¨ÖªLVGLË¢ï¿½ï¿½ï¿½ï¿½É£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     /*IMPORTANT!!!
      *Inform the graphics library that you are ready with the flushing*/
     lv_disp_flush_ready(disp_drv);

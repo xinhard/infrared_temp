@@ -130,3 +130,10 @@ static int spi_flash_init(void)
 #endif
 }
 INIT_COMPONENT_EXPORT(spi_flash_init);
+
+int bsp_spi_flash_init(void)
+{
+    int res;
+    res = spi_flash_init();
+    return res;
+}

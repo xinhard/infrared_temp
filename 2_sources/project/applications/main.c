@@ -26,7 +26,7 @@
 
 #include "drv_key.h"
 #include "sfud.h"
-
+#include "dev_spi_flash.h"
 static rt_thread_t key_task_handle = RT_NULL;
 //按键处理任务
 void key_process_task(void *params);
@@ -48,17 +48,10 @@ int main(void)
 	drv_key_init();
 	max17048g_init();
 	init_mlx90614();
-    //初始化SFUD
-    // if (sfud_init() == SFUD_SUCCESS)
-    // {
-    //     rt_kprintf("sfud_init OK\n");
-    // }
-    // else
-    // {
-    //     rt_kprintf("sfud_init ERROR\n");
-    // }
+
+    // bsp_spi_flash_init();
 	fal_init();
-//	fal_test();
+	// fal_test();
 	lcd_bl_init();
 	buzzer_power_on();
 	

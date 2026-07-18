@@ -223,11 +223,11 @@ rt_err_t rt_spi_bus_configure(struct rt_spi_device *device)
                 result = device->bus->ops->configure(device, &device->config);
                 if (result != RT_EOK)
                 {
-                    rt_kprintf("device->bus->ops->configure(device, &device->config) ERROR,res = %d\n",result);
+//                    rt_kprintf("device->bus->ops->configure(device, &device->config) ERROR,res = %d\n",result);
                     /* configure SPI bus failed */
                     LOG_E("SPI device %s configuration failed", device->parent.parent.name);
                 }
-                rt_kprintf("device->bus->ops->configure(device, &device->config),res = %d\n",result);
+//                rt_kprintf("device->bus->ops->configure(device, &device->config),res = %d\n",result);
             }
             else
             {
@@ -250,7 +250,7 @@ rt_err_t rt_spi_bus_configure(struct rt_spi_device *device)
     {
         result = RT_EOK;
     }
-    rt_kprintf("rt_spi_bus_configure, res = %d.\n",result);
+//    rt_kprintf("rt_spi_bus_configure, res = %d.\n",result);
     return result;
 }
 
@@ -295,7 +295,7 @@ rt_err_t rt_spi_configure(struct rt_spi_device        *device,
     device->config.data_width = cfg->data_width;
     device->config.mode       = cfg->mode & RT_SPI_MODE_MASK;
     device->config.max_hz     = cfg->max_hz;
-    rt_kprintf("rt_spi_configure done.\n");
+//    rt_kprintf("rt_spi_configure done.\n");
     return rt_spi_bus_configure(device);
 }
 

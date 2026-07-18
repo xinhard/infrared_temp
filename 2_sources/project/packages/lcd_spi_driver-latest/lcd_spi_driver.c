@@ -435,6 +435,8 @@ rt_err_t spi_device_attach(const char *bus_name, const char *device_name, rt_bas
     RT_ASSERT(bus_name != RT_NULL);
     RT_ASSERT(device_name != RT_NULL);
 
+    rt_pin_mode(cs_pin,PIN_MODE_OUTPUT);
+    rt_pin_write(cs_pin,PIN_HIGH);
     rt_err_t result = RT_EOK;
     /* attach the device to spi bus*/
     struct rt_spi_device* spi_device = (struct rt_spi_device *)rt_malloc(sizeof(struct rt_spi_device));
@@ -460,19 +462,19 @@ rt_err_t lcd_dev_ops_init(rt_device_t dev){
     if (res != RT_EOK){
         return res;
     }
-    rt_kprintf("attach %d\n",res);
+//    rt_kprintf("attach %d\n",res);
     lcd_spi_device = (struct rt_spi_device *)rt_device_find(PKG_LCD_SPI_DEVICE_NAME);
     if (lcd_spi_device == RT_NULL){
         return -RT_ERROR;
     }
-    rt_kprintf("find lcd_spi_device = %p\n",lcd_spi_device);
-#if 0    
+//    rt_kprintf("find lcd_spi_device = %p\n",lcd_spi_device);
+#if 1    
     struct rt_spi_configuration spi_config;
     spi_config.data_width = 8;
     spi_config.max_hz = PKG_LCD_SPI_FREQ; 
     spi_config.mode = RT_SPI_MASTER | RT_SPI_MODE_0 | RT_SPI_MSB;
     res = rt_spi_configure(lcd_spi_device, &spi_config);
-    if (res != RT_EOK){
+    if (res != RT_EOK && res != -RT_EBUSY){
         rt_kprintf("rt_spi_configure ERROR,res = %d\n",res);
         return res;
     }
@@ -482,6 +484,15 @@ rt_err_t lcd_dev_ops_init(rt_device_t dev){
     lcd_spi_device->config.data_width = 8;
     lcd_spi_device->config.mode = RT_SPI_MASTER | RT_SPI_MODE_0 | RT_SPI_MSB;
     lcd_spi_device->config.max_hz = PKG_LCD_SPI_FREQ;
+    res = rt_spi_take_bus(lcd_spi_device);
+    if(res == RT_EOK)
+    {
+        rt_spi_release_bus(lcd_spi_device);
+    }
+    else
+    {
+        return res;
+    }
 
     lcd_pin_init();
 

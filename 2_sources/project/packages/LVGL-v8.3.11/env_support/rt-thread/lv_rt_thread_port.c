@@ -145,7 +145,7 @@ INIT_ENV_EXPORT(lvgl_thread_init);
 
 void battery_ui_update_cb(lv_timer_t *timer)
 {
-    float bat_percent;
+    float bat_percent = 0.0f;
     uint32_t bat_val;
     char buf[16];
     if(screen_page_flag == 0)  //只有在主页面才刷新
@@ -163,7 +163,7 @@ void battery_ui_update_cb(lv_timer_t *timer)
 
 void battery_ui_update(void)
 {
-    float bat_percent;
+    float bat_percent = 0.0f;
     uint32_t bat_val;
     char buf[16];
     //读取电量

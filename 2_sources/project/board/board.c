@@ -242,6 +242,8 @@ static void system_clock_168m_8m_hxtal(void)
     /* wait until PLL is selected as system clock */
     while(0U == (RCU_CFG0 & RCU_SCSS_PLLP)){
     }
+    /* Update SystemCoreClock variable */
+    SystemCoreClock = 168000000U; // 168MHz    
 }
 
 
@@ -249,17 +251,17 @@ void rt_hw_us_delay(rt_uint32_t us)
 {
     rt_uint32_t start, now, delta, reload, us_tick;
     
-    // 1. »ñÈ¡ÏµÍ³¹Ø¼ü²ÎÊý
-    start = SysTick->VAL;                       // »ñÈ¡SysTickµ±Ç°¼ÆÊýÖµ
-    reload = SysTick->LOAD;                     // »ñÈ¡SysTickÖØ×°ÔØÖµ
-    us_tick = SystemCoreClock / 1000000UL;      // ¼ÆËãÃ¿Î¢ÃëÐèÒªµÄSysTickÊ±ÖÓÊý
+    // 1. ï¿½ï¿½È¡ÏµÍ³ï¿½Ø¼ï¿½ï¿½ï¿½ï¿½ï¿½
+    start = SysTick->VAL;                       // ï¿½ï¿½È¡SysTickï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½Öµ
+    reload = SysTick->LOAD;                     // ï¿½ï¿½È¡SysTickï¿½ï¿½×°ï¿½ï¿½Öµ
+    us_tick = SystemCoreClock / 1000000UL;      // ï¿½ï¿½ï¿½ï¿½Ã¿Î¢ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½SysTickÊ±ï¿½ï¿½ï¿½ï¿½
 
-    // 2. Ã¦µÈ´ýÑ­»·
+    // 2. Ã¦ï¿½È´ï¿½Ñ­ï¿½ï¿½
     do {
-        now = SysTick->VAL;                     // ³ÖÐø¶ÁÈ¡×îÐÂ¼ÆÊýÖµ
-        // ¼ÆËã´Ó start µ½ÏÖÔÚ¾­¹ýµÄàÖàªÊý£¬ÕýÈ·´¦ÀíÒç³öµÄÇé¿ö
+        now = SysTick->VAL;                     // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È¡ï¿½ï¿½ï¿½Â¼ï¿½ï¿½ï¿½Öµ
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ start ï¿½ï¿½ï¿½ï¿½ï¿½Ú¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         delta = (start > now) ? (start - now) : (reload + start - now);
-    } while(delta < us_tick * us);              // Ö±µ½ÀÛ»ýµÄàÖàªÊýÂú×ãÑÓÊ±ÐèÇó
+    } while(delta < us_tick * us);              // Ö±ï¿½ï¿½ï¿½Û»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½
 }
 
 /*@}*/
