@@ -207,7 +207,7 @@ static int system_boot_times_read(void)
         rt_kprintf("read sys_boot_times = %d\n", sys_boot_times);
         sys_boot_times++;
         // sprintf(buffer, "%d", sys_boot_times);
-        ef_set_env_blob("boot_count", &sys_boot_times, sizeof(buffer));
+        ef_set_env_blob("boot_count", &sys_boot_times, sizeof(sys_boot_times));
         
     }
     return res;

@@ -14,7 +14,7 @@
 #include "drv_key.h"
 #include "drv_buzzer.h"
 #include "mlx90614.h"
-
+#include "easyflash.h"
 
 #define KEY_UP 	    LV_KEY_UP
 #define KEY_DOWN    LV_KEY_DOWN
@@ -84,6 +84,12 @@ static void input_read(lv_indev_drv_t *indev_drv, lv_indev_data_t *data)
                 //更新全局参数
                 g_obj_temp = temp;
                 g_measure_count++;
+                //测温次数写入nor flash中
+                EfErrCode err_code =  ef_set_env_blob("temp_count", &g_measure_count, sizeof(g_measure_count));
+                if(err_code != EF_NO_ERR)
+                {
+                    rt_kprintf("ef_set_env_blob  temp_count ERROR.\n");
+                }
                 //更新主页面：测温，温度单位，测温次数，发射率
                 main_screen_update();
             }

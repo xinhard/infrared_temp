@@ -19,6 +19,7 @@
 #include "drv_lcd.h"
 #include "drv_buzzer.h"
 // #include "mlx90614.h"
+#include "easyflash.h"
 
 extern lv_ui guider_ui;
 extern lv_group_t *g_key_group;
@@ -182,7 +183,7 @@ LV_FONT_DECLARE(my_font_chinese_12);  //使用自定义中文字体
 
 /* -------- 1. 全局变量 -------- */
 int  g_emissivity = 95;               // 发射率 (存储为整数，显示时除以100)
-int  g_backlight = 8;                 // 背光 1~10
+int  g_backlight = 9;                 // 背光 1~10
 int  g_temp_unit = 0;                 // 0=C, 1=℉
 int  g_high_alarm = 38;               // 高温报警
 int  g_low_alarm = 35;                // 低温报警
@@ -197,12 +198,13 @@ float g_obj_temp = 0.0f;              //目标温度
 /* -------- 恢复出厂设置 -------- */
 static void action_reset(void) {
     g_emissivity = 95;
-    g_backlight  = 8;
+    g_backlight  = 9;
     g_temp_unit  = 0;
     g_high_alarm = 38;
     g_low_alarm  = 35;
     g_volume     = 1;
     g_obj_temp   = 0.0f;
+    ef_env_set_default();  //恢复默认参数
     printf("Factory reset done!\n");
 }
 
@@ -303,6 +305,9 @@ static void update_menu_display(void) {
 /* -------- 8. 菜单按键接口（供外部调用） -------- */
 
 void menu_key_handler(uint8_t key) {
+    uint32_t current_item_value;
+    EfErrCode err_code;
+
     if (menu_list == NULL || menu_group == NULL) {
         printf("menu_list or menu_group is NULL.\n");
         return;
@@ -334,8 +339,54 @@ void menu_key_handler(uint8_t key) {
                 lv_obj_set_style_bg_color(edit_btn, lv_color_hex(0x444444), LV_STATE_FOCUSED);
             }
             current_edit_idx = -1;
+            //保存对应的参数到nor flash中。
+            if(strcmp(item->name,"\xE5\x8F\x91\xE5\xB0\x84\xE7\x8E\x87") == 0)  //发射率
+            {
+                current_item_value = *item->value;
+                err_code =  ef_set_env_blob("emit_val", &current_item_value, sizeof(current_item_value));
+                if(err_code != EF_NO_ERR)
+                {
+                    rt_kprintf("ef_set_env_blob  emit_val ERROR.\n");
+                }
+            }
+            else if(strcmp(item->name,"\xE6\xB8\xA9\xE5\xBA\xA6\xE5\x8D\x95\xE4\xBD\x8D") == 0) //温度单位
+            {
+                current_item_value = *item->value;
+                err_code =  ef_set_env_blob("is_fah", &current_item_value, sizeof(current_item_value));
+                if(err_code != EF_NO_ERR)
+                {
+                    rt_kprintf("ef_set_env_blob  is_fah ERROR.\n");
+                }
+            }
+            else if(strcmp(item->name,"\xE9\xAB\x98\xE6\xB8\xA9\xE6\x8A\xA5\xE8\xAD\xA6") == 0) //高温报警
+            {
+                current_item_value = *item->value;
+                err_code =  ef_set_env_blob("high_war_val", &current_item_value, sizeof(current_item_value));
+                if(err_code != EF_NO_ERR)
+                {
+                    rt_kprintf("ef_set_env_blob  high_war_val ERROR.\n");
+                }
+            }
+            else if(strcmp(item->name,"\xE4\xBD\x8E\xE6\xB8\xA9\xE6\x8A\xA5\xE8\xAD\xA6") == 0) //低温报警
+            { 
+                current_item_value = *item->value;
+                err_code =  ef_set_env_blob("low_war_val", &current_item_value, sizeof(current_item_value));
+                if(err_code != EF_NO_ERR)
+                {
+                    rt_kprintf("ef_set_env_blob  low_war_val ERROR.\n");
+                }
+            }
+            else if(strcmp(item->name,"\xE9\x9F\xB3\xE9\x87\x8F") == 0) //音量
+            {
+                current_item_value = *item->value;
+                err_code =  ef_set_env_blob("volume_val", &current_item_value, sizeof(current_item_value));
+                if(err_code != EF_NO_ERR)
+                {
+                    rt_kprintf("ef_set_env_blob  volume_val ERROR.\n");
+                }
+            }            
             update_menu_display();
-            printf("Edit mode exited\n");
+            rt_kprintf("Edit mode exited\n");
         }
         //判断是否修改了数值
         if(key == 0 || key == 1)
@@ -343,11 +394,8 @@ void menu_key_handler(uint8_t key) {
             //如果修改了数值，操作对应的硬件，保存对应的参数
             rt_kprintf("Item %s changed to %d\n", item->name, *item->value);
             // 在这里添加对应硬件操作
-            if(strcmp(item->name,"\xE5\x8F\x91\xE5\xB0\x84\xE7\x8E\x87") == 0)  //发射率
-            {
 
-            }
-            else if(strcmp(item->name,"\xE8\x83\x8C\xE5\x85\x89") == 0) //背光
+            if(strcmp(item->name,"\xE8\x83\x8C\xE5\x85\x89") == 0) //背光
             {
                 set_pwm_percent_param(*item->value);
             }
