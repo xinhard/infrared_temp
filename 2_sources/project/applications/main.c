@@ -28,7 +28,7 @@
 #include "sfud.h"
 #include "dev_spi_flash.h"
 #include "easyflash.h"
-
+#include <stdlib.h>
 static rt_thread_t key_task_handle = RT_NULL;
 //按键处理任务
 void key_process_task(void *params);
@@ -40,6 +40,16 @@ rt_mq_t event_proc_queue;
 
 static int fal_test(void);
 static int system_boot_times_read(void);
+static int read_sys_norflash_params(void);
+//extern 全局变量
+extern int  g_emissivity;               // 发射率 (存储为整数，显示时除以100)
+extern int  g_backlight;                // 背光 1~10
+extern int  g_temp_unit;                // 0=C, 1=℉
+extern int  g_high_alarm;               // 高温报警
+extern int  g_low_alarm;                // 低温报警
+extern int  g_volume;                   // 音量 0~4
+extern int  g_boot_count;               // 开机次数
+extern int  g_measure_count;            // 测温次数
 
 int main(void)
 {
@@ -76,7 +86,15 @@ int main(void)
     {
         rt_kprintf("create event_process_handler ERROR\n");
     }
+    // ef_del_env("iap_need_copy_app");
+    // ef_del_env("iap_need_crc32_check");
+    // ef_del_env("iap_copy_app_size");
+    // ef_del_env("stop_in_bootloader");
+    // ef_env_set_default();
+    ef_print_env();
+    read_sys_norflash_params();
     system_boot_times_read();  //读取开机次数，加1写到Flash中。
+    
 	rt_kprintf("infrared temperature measurement system start...\n");
     while (1)
     {
@@ -184,18 +202,76 @@ static int system_boot_times_read(void)
     else
     {
         ef_get_env_blob("boot_count", buffer, sizeof(buffer), &len);
-        sys_boot_times = atoi(buffer);
+        // sys_boot_times = atoi(buffer);
+        memcpy(&sys_boot_times,buffer,sizeof(buffer));
         rt_kprintf("read sys_boot_times = %d\n", sys_boot_times);
         sys_boot_times++;
-        sprintf(buffer, "%d", sys_boot_times);
-        ef_set_env_blob("boot_count", buffer, sizeof(buffer));
+        // sprintf(buffer, "%d", sys_boot_times);
+        ef_set_env_blob("boot_count", &sys_boot_times, sizeof(buffer));
         
     }
     return res;
 }
 #endif
 
-
+//读取外部Flash存储的参数
+static int read_sys_norflash_params(void)
+{
+    int res = 0;
+    char buffer[4];
+    uint32_t len = 0;
+    rt_kprintf("read sys params:\n");
+    ef_get_env_blob("emit_val", buffer, sizeof(buffer), &len);
+    if(len > 0)
+    {
+        memcpy(&g_emissivity,buffer,sizeof(buffer));
+        rt_kprintf("read g_emissivity = %d\n", g_emissivity);   
+    }
+    ef_get_env_blob("bl_val", buffer, sizeof(buffer), &len);
+    if(len > 0)
+    {
+        memcpy(&g_backlight,buffer,sizeof(buffer));
+        rt_kprintf("read g_backlight = %d\n", g_backlight);   
+    }
+    ef_get_env_blob("is_fah", buffer, sizeof(buffer), &len);
+    if(len > 0)
+    {
+        memcpy(&g_temp_unit,buffer,sizeof(buffer));
+        rt_kprintf("read g_temp_unit = %d\n", g_temp_unit);   
+    }
+    ef_get_env_blob("high_war_val", buffer, sizeof(buffer), &len);
+    if(len > 0)
+    {
+        memcpy(&g_high_alarm,buffer,sizeof(buffer));
+        rt_kprintf("read g_high_alarm = %d\n", g_high_alarm);   
+    }
+    ef_get_env_blob("low_war_val", buffer, sizeof(buffer), &len);
+    if(len > 0)
+    {
+        memcpy(&g_low_alarm,buffer,sizeof(buffer));
+        rt_kprintf("read g_low_alarm = %d\n", g_low_alarm);   
+    }
+    ef_get_env_blob("volume_val", buffer, sizeof(buffer), &len);
+    if(len > 0)
+    {
+        memcpy(&g_volume,buffer,sizeof(buffer));
+        rt_kprintf("read g_volume = %d\n", g_volume);   
+    }
+    ef_get_env_blob("boot_count", buffer, sizeof(buffer), &len);
+    if(len > 0)
+    {
+        memcpy(&g_boot_count,buffer,sizeof(buffer));
+        rt_kprintf("read g_boot_count = %d\n", g_boot_count);   
+    }
+    ef_get_env_blob("temp_count", buffer, sizeof(buffer), &len);
+    if(len > 0)
+    {
+        memcpy(&g_measure_count,buffer,sizeof(buffer));
+        rt_kprintf("read g_measure_count = %d\n", g_measure_count);   
+    }
+     
+    return res;
+}
 
 
 

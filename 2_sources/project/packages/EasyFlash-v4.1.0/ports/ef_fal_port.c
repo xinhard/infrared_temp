@@ -38,25 +38,25 @@
 #define FAL_EF_PART_NAME               "ef"
 
 /* default ENV set for user */
-static uint32_t emit_val = 95;        //发射率0-100,表示0-1.0
-static uint32_t bl_val = 9;           //背光0-10
-static uint32_t is_fah = 0;           //华氏度温度单位标志，0：摄氏度，1：华氏度
-static uint32_t high_war_val = 38;    //高温报警
-static uint32_t low_war_val  = 35;    //低温报警 
-static uint32_t volume_val   = 1;     //音量0-4
-static uint32_t boot_count = 0;       //开机次数 
-static uint32_t temp_count = 0;       //测温次数
+// static uint32_t emit_val = 95;        //发射率0-100,表示0-1.0
+// static uint32_t bl_val = 9;           //背光0-10
+// static uint32_t is_fah = 0;           //华氏度温度单位标志，0：摄氏度，1：华氏度
+// static uint32_t high_war_val = 38;    //高温报警
+// static uint32_t low_war_val  = 35;    //低温报警 
+// static uint32_t volume_val   = 1;     //音量0-4
+// static uint32_t boot_count = 0;       //开机次数 
+// static uint32_t temp_count = 0;       //测温次数
 
 static const ef_env default_env_set[] = {
 //      {   key  , value, value_len }，
-        {"emit_val",     &emit_val,     sizeof(uint32_t)},   //类型为字符串的环境变量可以设定值的长度为 0 ，此时会在初始化时会自动检测其长度
-        {"bl_val",       &bl_val,       sizeof(uint32_t)},
-        {"is_fah",       &is_fah,       sizeof(uint32_t)},
-        {"high_war_val", &high_war_val, sizeof(uint32_t)},
-        {"low_war_val",  &low_war_val,  sizeof(uint32_t)},
-        {"volume_val",   &volume_val,   sizeof(uint32_t)},
-        {"boot_count",   &boot_count,   sizeof(uint32_t)},  
-        {"temp_count",   &temp_count,   sizeof(uint32_t)},
+        // {"emit_val",     &emit_val,     sizeof(uint32_t)},   //类型为字符串的环境变量可以设定值的长度为 0 ，此时会在初始化时会自动检测其长度
+        // {"bl_val",       &bl_val,       sizeof(uint32_t)},
+        // {"is_fah",       &is_fah,       sizeof(uint32_t)},
+        // {"high_war_val", &high_war_val, sizeof(uint32_t)},
+        // {"low_war_val",  &low_war_val,  sizeof(uint32_t)},
+        // {"volume_val",   &volume_val,   sizeof(uint32_t)},
+        // {"boot_count",   &boot_count,   sizeof(uint32_t)},  
+        // {"temp_count",   &temp_count,   sizeof(uint32_t)},
         
 };
 
