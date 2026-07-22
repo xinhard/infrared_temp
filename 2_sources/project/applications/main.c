@@ -27,6 +27,8 @@
 #include "drv_key.h"
 #include "sfud.h"
 #include "dev_spi_flash.h"
+#include "easyflash.h"
+
 static rt_thread_t key_task_handle = RT_NULL;
 //按键处理任务
 void key_process_task(void *params);
@@ -37,7 +39,7 @@ void event_process_task(void *params);
 rt_mq_t event_proc_queue;
 
 static int fal_test(void);
-
+static int system_boot_times_read(void);
 
 int main(void)
 {
@@ -54,7 +56,7 @@ int main(void)
 	// fal_test();
 	lcd_bl_init();
 	buzzer_power_on();
-	
+	easyflash_init();
 //	key_task_handle = rt_thread_create("key_task",key_process_task,RT_NULL,512,12,5);
 //	if(key_task_handle != RT_NULL)
 //		rt_thread_startup(key_task_handle);
@@ -74,7 +76,7 @@ int main(void)
     {
         rt_kprintf("create event_process_handler ERROR\n");
     }
-
+    system_boot_times_read();  //读取开机次数，加1写到Flash中。
 	rt_kprintf("infrared temperature measurement system start...\n");
     while (1)
     {
@@ -160,6 +162,38 @@ void event_process_task(void *params)
 }
 
 
+
+
+#if 1
+static int system_boot_times_read(void)
+{
+    uint32_t sys_boot_times = 1;
+    uint32_t len = 0;
+    int res = 0;
+    // size_t res;
+    // EfErrCode ef_res;
+    char buffer[4];
+    ef_get_env_blob("boot_count", NULL, 0, &len);
+    // log_i("sys_boot_times len = %d", len);
+    if (len == 0)
+    {
+        sprintf(buffer, "%d", sys_boot_times);
+        ef_set_env_blob("boot_count", &buffer, sizeof(buffer));
+        rt_kprintf("sys_boot_times = %d\n", sys_boot_times);
+    }
+    else
+    {
+        ef_get_env_blob("boot_count", buffer, sizeof(buffer), &len);
+        sys_boot_times = atoi(buffer);
+        rt_kprintf("read sys_boot_times = %d\n", sys_boot_times);
+        sys_boot_times++;
+        sprintf(buffer, "%d", sys_boot_times);
+        ef_set_env_blob("boot_count", buffer, sizeof(buffer));
+        
+    }
+    return res;
+}
+#endif
 
 
 
