@@ -28,8 +28,6 @@ lv_indev_t * kb_indev;
 struct rt_touch_data *read_data;
 lv_group_t *g_key_group = NULL;
 
-extern float   g_obj_temp;
-extern int     g_measure_count;
 
 extern rt_mq_t event_proc_queue;
 
