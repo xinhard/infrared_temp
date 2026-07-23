@@ -15,6 +15,7 @@
 #include "drv_buzzer.h"
 #include "mlx90614.h"
 #include "easyflash.h"
+#include "app.h"
 
 #define KEY_UP 	    LV_KEY_UP
 #define KEY_DOWN    LV_KEY_DOWN
@@ -27,9 +28,6 @@ lv_indev_t * kb_indev;
 struct rt_touch_data *read_data;
 lv_group_t *g_key_group = NULL;
 
-
-
-extern uint8_t screen_page_flag; // 0=main screen, 1=menu screen
 extern float   g_obj_temp;
 extern int     g_measure_count;
 
@@ -49,7 +47,7 @@ static void input_read(lv_indev_drv_t *indev_drv, lv_indev_data_t *data)
 	rt_ssize_t ret = rt_mq_recv(key_queue,&key_value,1,0);
 	if(ret >= 0)
 	{
-        if(screen_page_flag == 1)
+        if(g_screen_page_flag == 1)
         {
             if(key_value == KEY_UP_CLICK || key_value == KEY_DOWN_CLICK || key_value == KEY_ENTER_CLICK)
             {
@@ -99,7 +97,7 @@ static void input_read(lv_indev_drv_t *indev_drv, lv_indev_data_t *data)
             }
             else if(key_value == KEY_ENTER_CLICK)
             {
-                screen_page_flag = 1; //进入菜单页面
+                g_screen_page_flag = 1; //进入菜单页面
                 switch_to_menu_screen();
                 // rt_kprintf("KEY_ENTER_CLICK into menu screen\n");
             }

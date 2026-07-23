@@ -22,7 +22,7 @@
 #include "easyflash.h"
 #include "setup_scr_menu_screen.h"
 #include "setup_scr_main_screen.h"
-
+#include "app.h"
 
 #if 0
 void setup_scr_menu_screen(lv_ui *ui)
@@ -143,7 +143,7 @@ void setup_scr_menu_screen(lv_ui *ui)
 
 
 
-uint8_t screen_page_flag = 0;    // 0=main screen, 1=menu screen
+
 
 
 /* 外部变量声明 ----------------------------------------------------------------------------*/
@@ -172,17 +172,7 @@ typedef struct {
 LV_FONT_DECLARE(my_font_chinese_12);  //使用自定义中文字体
 
 
-/* -------- 1. 全局变量 -------- */
-int  g_emissivity = 95;               // 发射率 (存储为整数，显示时除以100)
-int  g_backlight = 9;                 // 背光 1~10
-int  g_temp_unit = 0;                 // 0=C, 1=℉
-int  g_high_alarm = 38;               // 高温报警
-int  g_low_alarm = 35;                // 低温报警
-int  g_volume = 1;                    // 音量 0~4
-int  g_boot_count = 102;              // 开机次数
-int  g_measure_count = 0;             // 测温次数
-char g_version_str[16] = "V1.0.0";    // 版本
-float g_obj_temp = 0.0f;              //目标温度
+
 
 
 
@@ -430,7 +420,7 @@ void menu_key_handler(uint8_t key) {
                 switch_to_main_screen();
                 //更新主页面：测温，温度单位，测温次数，发射率
                 main_screen_update();
-                screen_page_flag = 0; //切换到主屏幕
+                g_screen_page_flag = 0; //切换到主屏幕
             }
         } else if (item->type == MENU_ITEM_ADJUST) {
             // 进入编辑模式

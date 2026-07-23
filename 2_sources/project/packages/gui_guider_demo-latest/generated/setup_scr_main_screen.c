@@ -14,16 +14,7 @@
 #include "widgets_init.h"
 #include "custom.h"
 #include "setup_scr_main_screen.h"
-
-extern int  g_emissivity;              // 发射率 (存储为整数，显示时除以100)
-
-extern int  g_temp_unit;               // 0=C, 1=℉
-extern int  g_high_alarm;              // 高温报警
-extern int  g_low_alarm;               // 低温报警
-
-extern int  g_measure_count;           // 测温次数
-
-extern float g_obj_temp;               //目标温度
+#include "app.h"
 
 const char *strc = "\xE2\x84\x83";  //UTF-8下的℃
 const char *strf = "\xE2\x84\x89";  //UTF-8下的℉

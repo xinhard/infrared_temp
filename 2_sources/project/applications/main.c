@@ -29,6 +29,8 @@
 #include "dev_spi_flash.h"
 #include "easyflash.h"
 #include <stdlib.h>
+#include "main.h"
+#include "app.h"
 static rt_thread_t key_task_handle = RT_NULL;
 //按键处理任务
 void key_process_task(void *params);
@@ -41,15 +43,6 @@ rt_mq_t event_proc_queue;
 static int fal_test(void);
 static int system_boot_times_read(void);
 static int read_sys_norflash_params(void);
-//extern 全局变量
-extern int  g_emissivity;               // 发射率 (存储为整数，显示时除以100)
-extern int  g_backlight;                // 背光 1~10
-extern int  g_temp_unit;                // 0=C, 1=℉
-extern int  g_high_alarm;               // 高温报警
-extern int  g_low_alarm;                // 低温报警
-extern int  g_volume;                   // 音量 0~4
-extern int  g_boot_count;               // 开机次数
-extern int  g_measure_count;            // 测温次数
 
 int main(void)
 {

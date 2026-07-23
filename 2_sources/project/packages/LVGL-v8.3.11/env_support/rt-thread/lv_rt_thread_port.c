@@ -21,8 +21,8 @@
 #include "max17048g.h"
 #include "gui_guider.h"
 #include <stdio.h>
+#include "app.h"
 
-extern uint8_t screen_page_flag;
 
 #ifndef PKG_LVGL_THREAD_STACK_SIZE
 #define PKG_LVGL_THREAD_STACK_SIZE 4096
@@ -148,7 +148,7 @@ void battery_ui_update_cb(lv_timer_t *timer)
     float bat_percent = 0.0f;
     uint32_t bat_val;
     char buf[16];
-    if(screen_page_flag == 0)  //只有在主页面才刷新
+    if(g_screen_page_flag == 0)  //只有在主页面才刷新
     {
         //读取电量
         bat_percent = get_soc();
