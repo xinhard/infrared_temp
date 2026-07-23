@@ -13,7 +13,7 @@
 #include "events_init.h"
 #include "widgets_init.h"
 #include "custom.h"
-
+#include "setup_scr_main_screen.h"
 
 extern int  g_emissivity;              // 发射率 (存储为整数，显示时除以100)
 

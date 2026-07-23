@@ -20,13 +20,11 @@
 #include "drv_buzzer.h"
 // #include "mlx90614.h"
 #include "easyflash.h"
-
-extern lv_ui guider_ui;
-extern lv_group_t *g_key_group;
-
-extern void main_screen_update(void);
+#include "setup_scr_menu_screen.h"
+#include "setup_scr_main_screen.h"
 
 
+#if 0
 void setup_scr_menu_screen(lv_ui *ui)
 {
 	//Write codes menu_screen
@@ -141,21 +139,21 @@ void setup_scr_menu_screen(lv_ui *ui)
 	lv_obj_update_layout(ui->menu_screen);
 
 }
+#endif
 
 
 
 uint8_t screen_page_flag = 0;    // 0=main screen, 1=menu screen
 
 
-void switch_to_main_screen(void);
+/* 外部变量声明 ----------------------------------------------------------------------------*/
+extern lv_ui guider_ui;
+extern lv_group_t *g_key_group;
 
-/* 菜单选项类型 */
-typedef enum {
-    MENU_ITEM_NORMAL,   //普通选项
-    MENU_ITEM_ADJUST,   //可调选项 
-    MENU_ITEM_ACTION,   //动作选项
-} menu_item_type_t;
+/* 私有函数声明 ----------------------------------------------------------------------------*/
+static void action_reset(void);
 
+/* 私有变量定义 -----------------------------------------------------------------------------*/
 /* 菜单结构*/
 typedef struct {
     const char *name;                // 菜单名称
@@ -169,13 +167,6 @@ typedef struct {
     lv_obj_t *name_label;            //
     lv_obj_t *value_label;           //
 } menu_item_t;
-
-
-/* 按键定义 */
-#define KEY_UP     0
-#define KEY_DOWN   1
-#define KEY_ENTER  2
-
 
 #define my_font_chinese_12  lv_font_SourceHanSerifSC_Regular_12
 LV_FONT_DECLARE(my_font_chinese_12);  //使用自定义中文字体
@@ -193,25 +184,6 @@ int  g_measure_count = 0;             // 测温次数
 char g_version_str[16] = "V1.0.0";    // 版本
 float g_obj_temp = 0.0f;              //目标温度
 
-
-
-/* -------- 恢复出厂设置 -------- */
-static void action_reset(void) {
-    g_emissivity = 95;
-    g_backlight  = 9;
-    g_temp_unit  = 0;
-    g_high_alarm = 38;
-    g_low_alarm  = 35;
-    g_volume     = 1;
-    g_obj_temp   = 0.0f;
-    ef_env_set_default();  //恢复默认参数
-    printf("Factory reset done!\n");
-}
-
-static void action_version(void) {
-    rt_kprintf(" Version: %s\n", g_version_str);
-
-}
 
 
 static menu_item_t menu_items[] = {
@@ -235,6 +207,24 @@ static lv_obj_t *menu_list = NULL;
 static lv_group_t *menu_group = NULL;
 static int current_edit_idx = -1;     // -1 表示当前不处于编辑状态
 static int edit_backup_value = 0;     // 保存进入编辑前的数值
+
+/* -------- 恢复出厂设置 -------- */
+static void action_reset(void) {
+    g_emissivity = 95;
+    g_backlight  = 9;
+    g_temp_unit  = 0;
+    g_high_alarm = 38;
+    g_low_alarm  = 35;
+    g_volume     = 1;
+    g_obj_temp   = 0.0f;
+    ef_env_set_default();  //恢复默认参数
+    printf("Factory reset done!\n");
+}
+
+static void action_version(void) {
+    rt_kprintf(" Version: %s\n", g_version_str);
+
+}
 
 /* -------- 5. 根据菜单类型格式化显示值 -------- */
 static void format_value(menu_item_t *item, char *buf, int buf_size) {
