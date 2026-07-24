@@ -31,7 +31,7 @@ BAT_STATE get_bat_charge_state(void)
 	{
 		state = BAT_CHARGE_UNKNOW;
 	}
-	rt_kprintf("charge state: %d\n",(int)state);
+	// rt_kprintf("charge state: %d\n",(int)state);
 	return state;
 }
 MSH_CMD_EXPORT(get_bat_charge_state,get bat charge state);

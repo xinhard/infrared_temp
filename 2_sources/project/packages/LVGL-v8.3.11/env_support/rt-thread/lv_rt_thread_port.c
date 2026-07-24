@@ -22,7 +22,7 @@
 #include "gui_guider.h"
 #include <stdio.h>
 #include "app.h"
-
+#include "drv_power.h"
 
 #ifndef PKG_LVGL_THREAD_STACK_SIZE
 #define PKG_LVGL_THREAD_STACK_SIZE 4096
@@ -150,6 +150,24 @@ void battery_ui_update_cb(lv_timer_t *timer)
     char buf[16];
     if(g_screen_page_flag == MAIN_PAGE)  //只有在主页面才刷新
     {
+        
+        BAT_STATE bat_state =  get_bat_charge_state(); //读取充电状态
+        POWER_SUPPLY power_sup =  get_power_supply_state(); //读取供电状态
+        if(bat_state == BAT_CHARGING && power_sup == POWER_5V_SUPPLY) //绿色
+        {
+            // lv_obj_set_style_bg_color(guider_ui.main_screen_bar_battery, lv_color_make(0xff,0x00,0x00), LV_PART_MAIN|LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(guider_ui.main_screen_bar_battery, lv_color_make(0x00,0xff,0x00), LV_PART_INDICATOR|LV_STATE_DEFAULT);
+        }
+        else if(bat_state == BAT_CHARGE_COMPLETE && power_sup == POWER_5V_SUPPLY) //默认颜色
+        {
+            // lv_obj_set_style_bg_color(guider_ui.main_screen_bar_battery, lv_color_hex(0x2a2f34), LV_PART_MAIN|LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(guider_ui.main_screen_bar_battery, lv_color_hex(0x2195f6), LV_PART_INDICATOR|LV_STATE_DEFAULT);
+        }
+        else if(power_sup == POWER_BAT_SUPPLY)  //默认颜色
+        {
+            // lv_obj_set_style_bg_color(guider_ui.main_screen_bar_battery, lv_color_hex(0x2a2f34), LV_PART_MAIN|LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(guider_ui.main_screen_bar_battery, lv_color_hex(0x2195f6), LV_PART_INDICATOR|LV_STATE_DEFAULT);
+        }
         //读取电量
         bat_percent = get_soc();
         bat_val = (uint32_t)bat_percent; 

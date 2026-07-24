@@ -26,6 +26,7 @@ extern void battery_ui_update(void);
 
 void setup_scr_main_screen(lv_ui *ui)
 {
+    char buf[16];
 	//Write codes main_screen
 	ui->main_screen = lv_obj_create(NULL);
 	lv_obj_set_size(ui->main_screen, 240, 240);
@@ -55,7 +56,7 @@ void setup_scr_main_screen(lv_ui *ui)
 	lv_obj_set_style_pad_right(ui->main_screen_cont_main, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
 	lv_obj_set_style_shadow_width(ui->main_screen_cont_main, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
 
-    char buf[16];
+    
     snprintf(buf,sizeof(buf),"%.2f",g_obj_temp);
 	//Write codes main_screen_label_temp
 	ui->main_screen_label_temp = lv_label_create(ui->main_screen_cont_main);
@@ -85,7 +86,7 @@ void setup_scr_main_screen(lv_ui *ui)
 //	char *strc = "℃";
 //	char *strc = "\xB0\x43";
 	// char *strc = "\xE2\x84\x83";  //UTF-8下的℃
-	lv_label_set_text(ui->main_screen_label_2,strc);
+	lv_label_set_text(ui->main_screen_label_2,(g_temp_unit == 1?strf:strc));
 	lv_label_set_long_mode(ui->main_screen_label_2, LV_LABEL_LONG_WRAP);
 	lv_obj_set_pos(ui->main_screen_label_2, 188, 116);
 	lv_obj_set_size(ui->main_screen_label_2, 28, 22);
@@ -134,8 +135,9 @@ void setup_scr_main_screen(lv_ui *ui)
 	lv_obj_set_style_shadow_width(ui->main_screen_label_3, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
 
 	//Write codes main_screen_label_temp_num
+    snprintf(buf,sizeof(buf),"%d",g_measure_count);
 	ui->main_screen_label_temp_num = lv_label_create(ui->main_screen_cont_main);
-	lv_label_set_text(ui->main_screen_label_temp_num, "0");
+	lv_label_set_text(ui->main_screen_label_temp_num, buf);
 	lv_label_set_long_mode(ui->main_screen_label_temp_num, LV_LABEL_LONG_WRAP);
 	lv_obj_set_pos(ui->main_screen_label_temp_num, 80, 214);
 	lv_obj_set_size(ui->main_screen_label_temp_num, 49, 14);
@@ -184,8 +186,9 @@ void setup_scr_main_screen(lv_ui *ui)
 	lv_obj_set_style_shadow_width(ui->main_screen_label_5, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
 
 	//Write codes main_screen_label_emit_val
+    snprintf(buf,sizeof(buf),"%.2f",g_emissivity/100.0f);
 	ui->main_screen_label_emit_val = lv_label_create(ui->main_screen_cont_main);
-	lv_label_set_text(ui->main_screen_label_emit_val, "0.95");
+	lv_label_set_text(ui->main_screen_label_emit_val, buf);
 	lv_label_set_long_mode(ui->main_screen_label_emit_val, LV_LABEL_LONG_WRAP);
 	lv_obj_set_pos(ui->main_screen_label_emit_val, 27, 11);
 	lv_obj_set_size(ui->main_screen_label_emit_val, 38, 16);
