@@ -1,5 +1,7 @@
 #include "app.h"
+#include <stdio.h>
 #include <string.h>
+#include "easyflash.h"
 /* 项目全局变量定义 --------------------------------------------------------------------------- */
 int  g_emissivity = 95;               // 发射率 (存储为整数，显示时除以100)
 int  g_backlight = 9;                 // 背光 1~10
@@ -11,12 +13,13 @@ int  g_boot_count = 102;              // 开机次数
 int  g_measure_count = 0;             // 测温次数
 char g_version_str[16] = "V1.0.0";    // 版本
 float g_obj_temp = 0.0f;              //目标温度
-uint8_t g_screen_page_flag = 0;       // 0=main screen, 1=menu screen
+uint8_t g_screen_page_flag = MAIN_PAGE;       // 0=main screen, 1=menu screen
 
 rt_mq_t g_event_proc_queue;
-
+rt_mq_t g_key_queue;
 
 /* 公用函数实现 ------------------------------------------------------------------------------ */
+//读取并写入开机次数
 int system_boot_times_read(void)
 {
     uint32_t sys_boot_times = 1;

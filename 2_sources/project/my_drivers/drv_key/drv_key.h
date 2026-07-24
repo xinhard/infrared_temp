@@ -13,7 +13,6 @@
 
 #define KEY_TICK_MS     (5)
 //°´¼ü¶ÓÁÐ
-extern rt_mq_t key_queue;
 
 typedef enum _key_val {
 	KEY_UP_CLICK = 1,

@@ -420,7 +420,7 @@ void menu_key_handler(uint8_t key) {
                 switch_to_main_screen();
                 //更新主页面：测温，温度单位，测温次数，发射率
                 main_screen_update();
-                g_screen_page_flag = 0; //切换到主屏幕
+                g_screen_page_flag = MAIN_PAGE; //切换到主屏幕
             }
         } else if (item->type == MENU_ITEM_ADJUST) {
             // 进入编辑模式

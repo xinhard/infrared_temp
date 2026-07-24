@@ -62,20 +62,8 @@ int main(void)
 //		rt_thread_startup(key_task_handle);
 //	else
 //		rt_kprintf("create key_task_handle ERROR\n");
-	g_event_proc_queue = rt_mq_create("event queue",sizeof(uint32_t),10,RT_IPC_FLAG_PRIO);
-    if(g_event_proc_queue == RT_NULL)
-	{
-		rt_kprintf("create g_event_proc_queue ERROR\n");
-	}
-    event_process_handler = rt_thread_create("event task",event_process_task,RT_NULL,512,13,5);
-    if(event_process_handler != RT_NULL)
-    {
-        rt_thread_startup(event_process_handler);
-    }
-    else
-    {
-        rt_kprintf("create event_process_handler ERROR\n");
-    }
+
+
     // ef_del_env("iap_need_copy_app");
     // ef_del_env("iap_need_crc32_check");
     // ef_del_env("iap_copy_app_size");
@@ -84,7 +72,7 @@ int main(void)
     ef_print_env();
     read_sys_norflash_params();
     system_boot_times_read();  //读取开机次数，加1写到Flash中。
-    
+
 	rt_kprintf("infrared temperature measurement system start...\n");
     while (1)
     {
@@ -110,7 +98,7 @@ void key_process_task(void *params)
 	while(1)
 	{
 		//读取按键队列
-		res = rt_mq_recv(key_queue,&key_event,sizeof(key_event),RT_WAITING_FOREVER);
+		res = rt_mq_recv(g_key_queue,&key_event,sizeof(key_event),RT_WAITING_FOREVER);
 		rt_kprintf("key_event = %d\n",key_event);
 		if(res > 0)
 		{

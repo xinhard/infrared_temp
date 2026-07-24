@@ -1,6 +1,6 @@
 #include "drv_key.h"
 #include "multi_button.h"
-
+#include "app.h"
 
 static struct button key1;	//�˵�ȷ�ϰ���
 static struct button key2;	//��
@@ -8,7 +8,7 @@ static struct button key3;	//���°���
 static struct button key4;	//��
 
 //��������
-rt_mq_t key_queue;
+
 
 
 //��ʱ�����ƿ�
@@ -46,7 +46,7 @@ static void key1_click_handler(void *btn)
 //	rt_kprintf("key1_click_handler   ENTER\n");
 	uint8_t key_value = KEY_UP_CLICK;
 	rt_err_t ret;
-	ret = rt_mq_send(key_queue,&key_value,sizeof(key_value));
+	ret = rt_mq_send(g_key_queue,&key_value,sizeof(key_value));
 	if(ret != RT_EOK)
 	{
 		rt_kprintf("rt_mq_send  KEY_UP_CLICK ERROR\n");
@@ -58,7 +58,7 @@ static void key2_click_handler(void *btn)
 //	rt_kprintf("key2_click_handler   DOWN\n");
 	uint8_t key_value = KEY_ENTER_CLICK;
 	rt_err_t ret;
-	ret = rt_mq_send(key_queue,&key_value,sizeof(key_value));
+	ret = rt_mq_send(g_key_queue,&key_value,sizeof(key_value));
 	if(ret != RT_EOK)
 	{
 		rt_kprintf("rt_mq_send  KEY_ENTER_CLICK ERROR\n");
@@ -70,7 +70,7 @@ static void key3_click_handler(void *btn)
 //	rt_kprintf("key3_click_handler   Measure Temp click\n");
 	uint8_t key_value = KEY_DOWN_CLICK;
 	rt_err_t ret;
-	ret = rt_mq_send(key_queue,&key_value,sizeof(key_value));
+	ret = rt_mq_send(g_key_queue,&key_value,sizeof(key_value));
 	if(ret != RT_EOK)
 	{
 		rt_kprintf("rt_mq_send  KEY_DOWN_CLICK ERROR\n");
@@ -82,7 +82,7 @@ static void key4_long_press_handler(void *btn)
 //	rt_kprintf("key4_long_press_handler  Measure Temp long pres\n");
 	uint8_t key_value = KEY_MEASURE_TEMP_LONG_PRES;
 	rt_err_t ret;
-	ret = rt_mq_send(key_queue,&key_value,sizeof(key_value));
+	ret = rt_mq_send(g_key_queue,&key_value,sizeof(key_value));
 	if(ret != RT_EOK)
 	{
 		rt_kprintf("rt_mq_send  KEY_MEASURE_TEMP_LONG_PRES ERROR\n");
@@ -94,7 +94,7 @@ static void key4_click_handler(void *btn)
 //	rt_kprintf("key4_click_handler   UP\n");
 	uint8_t key_value = KEY_MEASURE_TEMP_CLICK;
 	rt_err_t ret;
-	ret = rt_mq_send(key_queue,&key_value,sizeof(key_value));
+	ret = rt_mq_send(g_key_queue,&key_value,sizeof(key_value));
 	if(ret != RT_EOK)
 	{
 		rt_kprintf("rt_mq_send  KEY_MEASURE_TEMP_CLICK ERROR\n");
@@ -132,10 +132,10 @@ void drv_key_init(void)
 	button_start(&key3);
 	button_start(&key4);
 	//��������
-	key_queue = rt_mq_create("key queue",sizeof(uint8_t),10,RT_IPC_FLAG_PRIO);
-	if(key_queue == RT_NULL)
+	g_key_queue = rt_mq_create("key queue",sizeof(uint8_t),10,RT_IPC_FLAG_PRIO);
+	if(g_key_queue == RT_NULL)
 	{
-		rt_kprintf("create key queue ERROR\n");
+		rt_kprintf("create g_key_queue ERROR\n");
 	}
 	
 	//��ʼ����ʱ��

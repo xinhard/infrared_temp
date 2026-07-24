@@ -42,10 +42,10 @@ static void input_read(lv_indev_drv_t *indev_drv, lv_indev_data_t *data)
 	uint8_t lv_keyboard;
     uint32_t event_val;
     
-	rt_ssize_t ret = rt_mq_recv(key_queue,&key_value,1,0);
+	rt_ssize_t ret = rt_mq_recv(g_key_queue,&key_value,1,0);
 	if(ret >= 0)
 	{
-        if(g_screen_page_flag == 1)
+        if(g_screen_page_flag == MENU_PAGE)
         {
             if(key_value == KEY_UP_CLICK || key_value == KEY_DOWN_CLICK || key_value == KEY_ENTER_CLICK)
             {
@@ -95,7 +95,7 @@ static void input_read(lv_indev_drv_t *indev_drv, lv_indev_data_t *data)
             }
             else if(key_value == KEY_ENTER_CLICK)
             {
-                g_screen_page_flag = 1; //进入菜单页面
+                g_screen_page_flag = MENU_PAGE; //进入菜单页面
                 switch_to_menu_screen();
                 // rt_kprintf("KEY_ENTER_CLICK into menu screen\n");
             }
