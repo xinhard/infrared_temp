@@ -21,9 +21,7 @@
 #include "max17048g.h"
 #include "fal.h"
 #include "mlx90614.h"
-
 #include "drv_lcd.h"
-
 #include "drv_key.h"
 #include "sfud.h"
 #include "dev_spi_flash.h"
@@ -31,18 +29,17 @@
 #include <stdlib.h>
 #include "main.h"
 #include "app.h"
+#include "setup_scr_menu_screen.h"
+#include "event_task.h"
+
 static rt_thread_t key_task_handle = RT_NULL;
 //按键处理任务
 void key_process_task(void *params);
 
-/* 事件处理任务 */
-static rt_thread_t event_process_handler = RT_NULL;
-void event_process_task(void *params);
-rt_mq_t event_proc_queue;
+
+
 
 static int fal_test(void);
-static int system_boot_times_read(void);
-static int read_sys_norflash_params(void);
 
 int main(void)
 {
@@ -65,10 +62,10 @@ int main(void)
 //		rt_thread_startup(key_task_handle);
 //	else
 //		rt_kprintf("create key_task_handle ERROR\n");
-	event_proc_queue = rt_mq_create("event queue",sizeof(uint32_t),10,RT_IPC_FLAG_PRIO);
-    if(event_proc_queue == RT_NULL)
+	g_event_proc_queue = rt_mq_create("event queue",sizeof(uint32_t),10,RT_IPC_FLAG_PRIO);
+    if(g_event_proc_queue == RT_NULL)
 	{
-		rt_kprintf("create event_proc_queue ERROR\n");
+		rt_kprintf("create g_event_proc_queue ERROR\n");
 	}
     event_process_handler = rt_thread_create("event task",event_process_task,RT_NULL,512,13,5);
     if(event_process_handler != RT_NULL)
@@ -103,7 +100,6 @@ int main(void)
 
 
 
-extern void menu_key_handler(uint8_t key);
 
 //按键处理任务
 void key_process_task(void *params)
@@ -149,122 +145,11 @@ void key_process_task(void *params)
 
 
 
-void event_process_task(void *params)
-{
-    uint32_t rec_event_val;
-    rt_ssize_t ret;
-    while (1)
-    {
-       //等待事件队列
-        ret = rt_mq_recv(event_proc_queue,&rec_event_val,sizeof(uint32_t),RT_WAITING_FOREVER);
-        if(ret > 0)
-        {
-            //判断指定分支
-            if(rec_event_val == 1) //蜂鸣器短叫
-            {
-                buzzer_short_beep();
-            }
-            //处理事件
-
-        }
-
-    }
-    
-}
 
 
 
 
-#if 1
-static int system_boot_times_read(void)
-{
-    uint32_t sys_boot_times = 1;
-    uint32_t len = 0;
-    int res = 0;
-    // size_t res;
-    // EfErrCode ef_res;
-    char buffer[4];
-    ef_get_env_blob("boot_count", NULL, 0, &len);
-    // log_i("sys_boot_times len = %d", len);
-    if (len == 0)
-    {
-        sprintf(buffer, "%d", sys_boot_times);
-        ef_set_env_blob("boot_count", &buffer, sizeof(buffer));
-        rt_kprintf("sys_boot_times = %d\n", sys_boot_times);
-    }
-    else
-    {
-        ef_get_env_blob("boot_count", buffer, sizeof(buffer), &len);
-        // sys_boot_times = atoi(buffer);
-        memcpy(&sys_boot_times,buffer,sizeof(buffer));
-        rt_kprintf("read sys_boot_times = %d\n", sys_boot_times);
-        sys_boot_times++;
-        // sprintf(buffer, "%d", sys_boot_times);
-        ef_set_env_blob("boot_count", &sys_boot_times, sizeof(sys_boot_times));
-        
-    }
-    return res;
-}
-#endif
 
-//读取外部Flash存储的参数
-static int read_sys_norflash_params(void)
-{
-    int res = 0;
-    char buffer[4];
-    uint32_t len = 0;
-    rt_kprintf("read sys params:\n");
-    ef_get_env_blob("emit_val", buffer, sizeof(buffer), &len);
-    if(len > 0)
-    {
-        memcpy(&g_emissivity,buffer,sizeof(buffer));
-        rt_kprintf("read g_emissivity = %d\n", g_emissivity);   
-    }
-    ef_get_env_blob("bl_val", buffer, sizeof(buffer), &len);
-    if(len > 0)
-    {
-        memcpy(&g_backlight,buffer,sizeof(buffer));
-        rt_kprintf("read g_backlight = %d\n", g_backlight);   
-    }
-    ef_get_env_blob("is_fah", buffer, sizeof(buffer), &len);
-    if(len > 0)
-    {
-        memcpy(&g_temp_unit,buffer,sizeof(buffer));
-        rt_kprintf("read g_temp_unit = %d\n", g_temp_unit);   
-    }
-    ef_get_env_blob("high_war_val", buffer, sizeof(buffer), &len);
-    if(len > 0)
-    {
-        memcpy(&g_high_alarm,buffer,sizeof(buffer));
-        rt_kprintf("read g_high_alarm = %d\n", g_high_alarm);   
-    }
-    ef_get_env_blob("low_war_val", buffer, sizeof(buffer), &len);
-    if(len > 0)
-    {
-        memcpy(&g_low_alarm,buffer,sizeof(buffer));
-        rt_kprintf("read g_low_alarm = %d\n", g_low_alarm);   
-    }
-    ef_get_env_blob("volume_val", buffer, sizeof(buffer), &len);
-    if(len > 0)
-    {
-        memcpy(&g_volume,buffer,sizeof(buffer));
-        rt_kprintf("read g_volume = %d\n", g_volume);   
-    }
-    ef_get_env_blob("boot_count", buffer, sizeof(buffer), &len);
-    if(len > 0)
-    {
-        memcpy(&g_boot_count,buffer,sizeof(buffer));
-        rt_kprintf("read g_boot_count = %d\n", g_boot_count);   
-    }
-    ef_get_env_blob("temp_count", buffer, sizeof(buffer), &len);
-    if(len > 0)
-    {
-        memcpy(&g_measure_count,buffer,sizeof(buffer));
-        rt_kprintf("read g_measure_count = %d\n", g_measure_count);   
-    }
-     
-    return res;
-}
 
 
 

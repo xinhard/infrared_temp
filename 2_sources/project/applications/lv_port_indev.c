@@ -29,7 +29,7 @@ struct rt_touch_data *read_data;
 lv_group_t *g_key_group = NULL;
 
 
-extern rt_mq_t event_proc_queue;
+
 
 extern void menu_key_handler(uint8_t key);
 extern void switch_to_menu_screen(void);
@@ -103,10 +103,10 @@ static void input_read(lv_indev_drv_t *indev_drv, lv_indev_data_t *data)
 
         }
        event_val = 1;
-       rt_err_t ret =  rt_mq_send(event_proc_queue,&event_val,sizeof(event_val));
+       rt_err_t ret =  rt_mq_send(g_event_proc_queue,&event_val,sizeof(event_val));
        if(ret != RT_EOK)
        {
-            rt_kprintf("send event_proc_queue ERROR.\n");
+            rt_kprintf("send g_event_proc_queue ERROR.\n");
        }
         // buzzer_short_beep(); //蜂鸣器短叫
 	}

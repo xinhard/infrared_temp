@@ -1,7 +1,7 @@
 #ifndef  SETUP_SCR_MENU_SCREEN__H
 #define  SETUP_SCR_MENU_SCREEN__H
 #include <rtthread.h>
-
+#include "lvgl.h"
 /* 菜单选项类型 */
 typedef enum {
     MENU_ITEM_NORMAL,   //普通选项

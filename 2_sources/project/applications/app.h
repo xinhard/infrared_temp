@@ -1,5 +1,6 @@
 #ifndef APP__H
 #define APP__H
+#include <rtthread.h>
 #include <stdint.h>
 
 extern int  g_emissivity;                // 发射率 (存储为整数，显示时除以100)
@@ -14,6 +15,9 @@ extern char g_version_str[16];           // 版本
 extern float g_obj_temp;                 //目标温度
 extern uint8_t g_screen_page_flag;       // 0=main screen, 1=menu screen
 
+extern rt_mq_t g_event_proc_queue;
 
-
+int system_boot_times_read(void);
+//读取外部Flash存储的参数
+int read_sys_norflash_params(void);
 #endif
